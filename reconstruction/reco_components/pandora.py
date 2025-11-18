@@ -1,5 +1,6 @@
 from GaudiKernel.Constants import INFO, WARNING, DEBUG
-from Configurables import DDPandoraPFANewAlgorithm #, FastJetAlg
+#from Configurables import DDPandoraPFANewAlgorithm, FastJetAlg
+from Configurables import DDPandoraPFANewAlgorithm
 
 def new_pandoraPFA():
     """

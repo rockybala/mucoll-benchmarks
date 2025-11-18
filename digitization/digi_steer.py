@@ -21,15 +21,17 @@ algList = makeDigiAlgList(args)
 from k4FWCore import IOSvc, ApplicationMgr
 svc = IOSvc(
     "IOSvc",
-    Input = ["sim_output.edm4hep.root"],  # Input file from simulation
-    Output = "digi_output.edm4hep.root" # Output file for digitization
+    #Input = ["sim_output.edm4hep.root"],  # Input file from simulation
+    #Output = "digi_output.edm4hep.root" # Output file for digitization
+    Input = [args.InputFile],  # Input file from simulation
+    Output = args.OutputFile  # Output file for digitization
 )
 
 # Run the Application Manager
 ApplicationMgr(
     TopAlg = algList,
     EvtSel = 'NONE',
-    EvtMax   = 10,
+    EvtMax   = args.nEvents,
     ExtSvc = [evtsvc, geoservice],
     OutputLevel=INFO
 )

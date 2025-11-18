@@ -65,4 +65,25 @@ def get_digi_args():
         default=42,
     )
 
+    parser.add_argument(
+        "--nEvents",
+        help="Number of events to process",
+        type=int,
+        default=10,
+    )
+    
+    parser.add_argument(
+        "--InputFile",
+        help="Input simulation file",
+        type=str,
+        default="sim_output.edm4hep.root",
+        )
+
+    parser.add_argument(
+        "--OutputFile",
+        help="Output digitizatio file",
+        type=str,
+        default="digi_output.edm4hep.root",
+        )
+    
     return parser.parse_known_args()[0]

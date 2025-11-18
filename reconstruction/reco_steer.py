@@ -21,15 +21,17 @@ algList = makeRecoAlgList(args)
 from k4FWCore import IOSvc, ApplicationMgr
 svc = IOSvc(
     "IOSvc",
-    Input = ["digi_output.edm4hep.root"], # Input file from digitization
-    Output = "reco_output.edm4hep.root" # Output file for reconstruction
+    #Input = ["digi_output.edm4hep.root"], # Input file from digitization
+    #Output = "reco_output.edm4hep.root" # Output file for reconstruction
+    Input = [args.InputFile], # Input file from digitization
+    Output = args.OutputFile # Output file for reconstruction
 )
 
 # Run the Application Manager
 ApplicationMgr(
     TopAlg = algList,
     EvtSel = 'NONE',
-    EvtMax   = 10,
+    EvtMax   = args.nEvents,
     ExtSvc = [evtsvc, geoservice],
     OutputLevel=INFO
 )

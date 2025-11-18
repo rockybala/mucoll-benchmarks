@@ -14,7 +14,7 @@ def makeRecoAlgList(the_args):
     from reco_components.CKF_tracking import new_CKFTracker, new_deduper, new_track_filter, new_track_truth, new_track_refitter
     algList.append(new_CKFTracker(
         the_args.MatFile,
-        the_args.TGeoFile
+        the_args.TGeoFile,
         the_args.TGeoDescFile))
     algList.append(new_deduper())
     algList.append(new_track_filter())
@@ -28,8 +28,9 @@ def makeRecoAlgList(the_args):
         algList.append(new_trackPerf())
 
     # Pandora PFOs
-    from reco_components.pandora import new_pandoraPFA #, new_fastJet
+    #from reco_components.pandora import new_pandoraPFA, new_fastJet
+    from reco_components.pandora import new_pandoraPFA
     algList.append(new_pandoraPFA())
-    # algList.append(new_fastJet())
+    #algList.append(new_fastJet())
 
     return algList
